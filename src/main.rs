@@ -87,15 +87,15 @@ fn merge(base: &mut Ini, modifier: &Ini) {
 }
 
 fn run(args: Args) -> Result<(), Box<dyn Error>> {
-    println!("Reading {}", args.origin.display());
+    eprintln!("Reading {}", args.origin.display());
     let mut ini = load(&args.origin)?;
 
     for path in &args.modifiers {
-        println!("Applying {}", path.display());
+        eprintln!("Applying {}", path.display());
         merge(&mut ini, &load(path)?);
     }
 
-    println!("Writing {}", args.output.display());
+    eprintln!("Writing {}", args.output.display());
     fs::write(&args.output, render(&ini)).map_err(|e| format!("{}: {e}", args.output.display()))?;
     Ok(())
 }
